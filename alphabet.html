@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alphabet — Mudra | Learn Indian Sign Language</title>
+<meta name="description" content="The Indian Sign Language manual alphabet, A to Z — two-handed fingerspelling, sourced from the official ISL dictionary.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤟</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav" aria-label="Primary"></nav>
+
+<main id="main">
+  <header class="page-header">
+    <div class="container">
+      <h1>The ISL Alphabet</h1>
+      <p class="lead">The manual alphabet used for fingerspelling — names, places and words that don't have their own sign.</p>
+      <div class="note-banner">
+        <span aria-hidden="true">✋🤚</span>
+        <span>ISL fingerspelling uses <strong>both hands</strong>, unlike ASL (American Sign Language), which uses only one. Watch the video below closely — most letters are shaped using two hands together.</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="sotd">
+        <div class="sotd-video">
+          <iframe src="" data-src-video id="alphabet-hero-video" title="ISL two-handed manual alphabet, A to Z" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div>
+          <span class="eyebrow">🎥 Official reference video</span>
+          <h2 class="mt-0">Double-handed manual alphabet</h2>
+          <p>This full A–Z demonstration is embedded directly from the official ISL dictionary. Tap any letter below to jump back here, or open the source page directly.</p>
+          <a class="btn btn-ghost btn-sm" id="alphabet-source-link" href="#" target="_blank" rel="noopener">View on indiansignlanguage.org ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>All 26 letters</h2>
+          <p>Tap a letter for a closer look and a direct link to the official video.</p>
+        </div>
+      </div>
+      <div class="grid grid-letters" id="letters-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderNav("alphabet.html");
+  renderFooter();
+
+  document.getElementById("alphabet-hero-video").src = YT_EMBED + ALPHABET_SOURCE.videoId;
+  document.getElementById("alphabet-source-link").href = ALPHABET_SOURCE.pageUrl;
+
+  const grid = document.getElementById("letters-grid");
+  ALPHABET.forEach((a) => grid.appendChild(makeLetterCard(a.letter)));
+
+  handleDeepLink();
+</script>
+</body>
+</html>

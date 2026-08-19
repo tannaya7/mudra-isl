@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers — Mudra | Learn Indian Sign Language</title>
+<meta name="description" content="Numbers in Indian Sign Language — 0 to 10, then by tens up to 100 — sourced from the official ISL dictionary.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤟</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav" aria-label="Primary"></nav>
+
+<main id="main">
+  <header class="page-header">
+    <div class="container">
+      <h1>Numbers in ISL</h1>
+      <p class="lead">Counting from 0 to 10, then by tens up to 100. The source dictionary demonstrates these as one continuous counting video.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="sotd">
+        <a class="sotd-video" href="" id="numbers-hero-link" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;background:var(--accent-light);text-decoration:none;">
+          <span style="text-align:center;padding:20px;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+            <span style="display:block;margin-top:12px;font-weight:700;color:var(--accent-dark);">Watch counting in ISL ↗</span>
+          </span>
+        </a>
+        <div>
+          <span class="eyebrow">🎥 Official reference video</span>
+          <h2 class="mt-0">Counting in Indian Sign Language</h2>
+          <p>Numbers are shown together as one demonstration on the official dictionary site. Tap any number below, or open the source page directly to watch the full video.</p>
+          <a class="btn btn-ghost btn-sm" id="numbers-source-link" href="#" target="_blank" rel="noopener">View on indiansignlanguage.org ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>0 – 10, then by tens to 100</h2>
+          <p>Tap a number for a closer look and a direct link to the official video.</p>
+        </div>
+      </div>
+      <div class="grid grid-numbers" id="numbers-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderNav("numbers.html");
+  renderFooter();
+
+  document.getElementById("numbers-hero-link").href = NUMBERS_SOURCE.pageUrl;
+  document.getElementById("numbers-source-link").href = NUMBERS_SOURCE.pageUrl;
+
+  const grid = document.getElementById("numbers-grid");
+  NUMBERS.forEach((n) => grid.appendChild(makeNumberCard(n.number)));
+
+  handleDeepLink();
+</script>
+</body>
+</html>

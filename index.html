@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudra — Learn Indian Sign Language</title>
+<meta name="description" content="A visual, accessible introduction to Indian Sign Language: the two-handed alphabet, numbers, everyday vocabulary and common phrases, sourced from official ISL references.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤟</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav" aria-label="Primary"></nav>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">🤟 Indian Sign Language</span>
+        <h1>Learn Indian Sign Language.<br>Break the silence.</h1>
+        <p class="lead">A clean, visual-first guide to ISL — the alphabet, numbers, everyday vocabulary and common phrases — built from official sources, not descriptions.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="alphabet.html">Start with the Alphabet</a>
+          <a class="btn btn-ghost" href="vocabulary.html">Browse Vocabulary</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hands">🤟</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="diyk-strip">
+    <div class="diyk-track" id="diyk-track" aria-label="Did you know facts about sign language"></div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="quick-links">
+        <a class="quick-card" href="alphabet.html">
+          <span class="icon" aria-hidden="true">🔤</span>
+          <h3>Alphabet</h3>
+          <p>A–Z, two-handed fingerspelling.</p>
+        </a>
+        <a class="quick-card" href="numbers.html">
+          <span class="icon" aria-hidden="true">🔢</span>
+          <h3>Numbers</h3>
+          <p>0–10, then by tens to 100.</p>
+        </a>
+        <a class="quick-card" href="vocabulary.html">
+          <span class="icon" aria-hidden="true">💬</span>
+          <h3>Vocabulary</h3>
+          <p>12 everyday categories.</p>
+        </a>
+        <a class="quick-card" href="phrases.html">
+          <span class="icon" aria-hidden="true">🗨️</span>
+          <h3>Phrases</h3>
+          <p>Greetings, help, emergencies.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div id="sign-of-day" class="sotd"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface-alt);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Myths vs. facts</h2>
+          <p>A few common misconceptions about sign language — and what's actually true.</p>
+        </div>
+        <a class="btn btn-ghost" href="awareness.html">See all &amp; etiquette tips →</a>
+      </div>
+      <div id="myths-preview"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderNav("index.html");
+  renderFooter();
+  renderSignOfDay("sign-of-day");
+
+  const track = document.getElementById("diyk-track");
+  const items = DID_YOU_KNOW.map((f) => `<span><strong>Did you know?</strong>${f}</span>`);
+  track.innerHTML = items.concat(items).join(""); // duplicate for seamless loop
+
+  const previewMount = document.getElementById("myths-preview");
+  const preview = MYTHS_FACTS.slice(0, 3);
+  preview.forEach((mf, i) => {
+    const item = document.createElement("div");
+    item.className = "accordion-item";
+    item.setAttribute("data-open", i === 0 ? "true" : "false");
+    item.innerHTML = `
+      <button class="accordion-trigger" aria-expanded="${i === 0}">
+        <span class="myth">❌ ${mf.myth}</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-panel"><div class="accordion-panel-inner"><span class="fact-label">✅ Fact</span><p style="margin-top:6px;">${mf.fact}</p></div></div>`;
+    previewMount.appendChild(item);
+  });
+  initAccordion(previewMount);
+
+  handleDeepLink();
+</script>
+</body>
+</html>

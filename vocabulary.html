@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary — Mudra | Learn Indian Sign Language</title>
+<meta name="description" content="Everyday Indian Sign Language vocabulary across 12 categories — greetings, family, emotions, food, colors, time, places, people, body parts and verbs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤟</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav" aria-label="Primary"></nav>
+
+<main id="main">
+  <header class="page-header">
+    <div class="container">
+      <h1>Everyday Vocabulary</h1>
+      <p class="lead">Real signs linked and embedded directly from the official ISL dictionary. Cards marked "not in dictionary yet" are shown honestly rather than guessed.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="tabs" id="vocab-tabs" role="tablist" aria-label="Vocabulary categories"></div>
+      <div id="vocab-panels"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderNav("vocabulary.html");
+  renderFooter();
+
+  const tabsMount = document.getElementById("vocab-tabs");
+  const panelsMount = document.getElementById("vocab-panels");
+  const categories = Object.keys(VOCABULARY);
+  const panels = {};
+
+  categories.forEach((cat, i) => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn";
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("data-target", cat);
+    btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    btn.textContent = cat;
+    tabsMount.appendChild(btn);
+
+    const panel = document.createElement("div");
+    panel.className = "grid grid-words";
+    panel.setAttribute("role", "tabpanel");
+    panel.style.display = i === 0 ? "" : "none";
+    VOCABULARY[cat].forEach((entry) => panel.appendChild(makeWordCard(entry)));
+    panelsMount.appendChild(panel);
+    panels[cat] = panel;
+  });
+
+  initTabs(tabsMount, panels);
+  handleDeepLink();
+
+  // If a deep link targets a word in a non-first category, switch to that tab too.
+  if (location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = document.getElementById(id);
+    if (el) {
+      const panel = el.closest('[role="tabpanel"]');
+      const cat = Object.keys(panels).find((k) => panels[k] === panel);
+      if (cat) {
+        const btn = tabsMount.querySelector(`[data-target="${cat}"]`);
+        if (btn) btn.click();
+      }
+    }
+  }
+</script>
+</body>
+</html>

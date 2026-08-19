@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrases — Mudra | Learn Indian Sign Language</title>
+<meta name="description" content="Common Indian Sign Language phrases for meeting people, asking for help, emergencies, polite exchanges and everyday conversation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤟</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav" aria-label="Primary"></nav>
+
+<main id="main">
+  <header class="page-header">
+    <div class="container">
+      <h1>Common Phrases</h1>
+      <p class="lead">Full sentences aren't single clips — in ISL, a phrase is signed as a sequence of individual signs, in ISL grammar and word order. Tap the chips on each card to see the real sign for a key word.</p>
+    </div>
+  </header>
+
+  <section class="section" id="phrases-mount"></section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderNav("phrases.html");
+  renderFooter();
+
+  const mount = document.getElementById("phrases-mount");
+  Object.entries(PHRASES).forEach(([cat, list]) => {
+    const wrap = document.createElement("div");
+    wrap.className = "container";
+    wrap.style.marginBottom = "40px";
+    const catSlug = slugify(cat);
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+    head.innerHTML = `<div><h2>${cat}</h2></div>`;
+    wrap.appendChild(head);
+
+    const grid = document.createElement("div");
+    grid.className = "grid grid-words";
+    grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(260px, 1fr))";
+
+    list.forEach((p, i) => {
+      const card = document.createElement("div");
+      card.className = "phrase-card";
+      card.id = "ph-" + catSlug + "-" + i;
+      const chips = p.links.length
+        ? `<div class="chip-row">${p.links
+            .map((l) => `<a class="chip" href="${ISL_BASE}${l.slug}/" target="_blank" rel="noopener">${l.label} ↗</a>`)
+            .join("")}</div>`
+        : `<span class="chip-none">Signed through word order &amp; expression — no single-word link available.</span>`;
+      card.innerHTML = `<p class="text">“${p.text}”</p>${chips}`;
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    mount.appendChild(wrap);
+  });
+
+  handleDeepLink();
+</script>
+</body>
+</html>
